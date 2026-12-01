@@ -4,6 +4,7 @@
   "baseline": "Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown",
   "lump_sum": "All 74 SMA200 runs have one initial USD 100,000 deposit, no subsequent flows and binary all-in / all-cash holdings; zero-cost terminal values independently compounded from lagged holdings",
   "buy_hold": "37 windows: one initial USD 100,000 buy, no subsequent trades; final values match ending/start adjusted NAV ratio and NAV drawdowns match underlying prices",
+  "total_capital_annualization": "All 148 run terminal values reconstructed from contributed principal and new annualized return; elapsed years use actual days / 365",
   "reference_completed_windows_matched": 17,
   "xirr": "Terminal compounded-contribution equation residual checked for every run",
   "completed_windows": 17,

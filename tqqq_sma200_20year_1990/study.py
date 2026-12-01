@@ -54,6 +54,12 @@ def xirr(flows,end,value):
  assert abs(sum(v*(1+rate)**t for v,t in terms)-value)<max(1e-5,value*1e-10)
  return rate
 
+def annualize_total(value,principal,start,end):
+ years=(dt.date.fromisoformat(end)-dt.date.fromisoformat(start)).days/365
+ rate=math.expm1(math.log(value/principal)/years) if years>0 else None
+ if rate is not None:assert math.isclose(principal*(1+rate)**years,value,rel_tol=1e-10)
+ return rate
+
 def simulate(year,key,fee=0.):
  subset=[r for r in rows if f'{year}-01-01'<=r['date']<f'{year+20}-01-01']
  shares=cash=invested=costs=0.;last_year=None;prev_value=None;nav=1.;nav_peak=1.;asset_peak=0.;mdd=account_mdd=0.;nav_peak_date=subset[0]['date'];dd_peak=dd_trough=None;trades=0;funding=[];daily=[];exposure_days=0;total_peak=100000.;total_mdd=0.
@@ -110,7 +116,7 @@ def simulate(year,key,fee=0.):
   for r in subset:
    independent_peak=max(independent_peak,r['fund_close']);independent_dd=min(independent_dd,r['fund_close']/independent_peak-1)
   assert math.isclose(mdd,independent_dd,abs_tol=1e-10)
- return dict(start_year=year,planned_end_year=year+19,end=subset[-1]['date'],complete=complete,strategy=key,fee_rate=fee,invested=invested,final_value=value,profit=value-invested,xirr=xirr(funding,subset[-1]['date'],value),max_nav_drawdown=mdd,dd_peak=dd_peak,dd_trough=dd_trough,max_account_drawdown=account_mdd,max_total_capital_drawdown=total_mdd,ending_with_reserve=total_value,funding_method='annual_5000' if key=='baseline' else 'initial_100000',trade_count=trades,total_cost=costs,exposure_fraction=exposure_days/len(subset),actual_only=subset[0]['date']>='2010-02-11'),daily
+ return dict(start_year=year,planned_end_year=year+19,end=subset[-1]['date'],complete=complete,strategy=key,fee_rate=fee,invested=invested,final_value=value,profit=value-invested,start=subset[0]['date'],elapsed_years=(dt.date.fromisoformat(subset[-1]['date'])-dt.date.fromisoformat(subset[0]['date'])).days/365,annualized_on_total_invested=annualize_total(value,invested,subset[0]['date'],subset[-1]['date']),annualized_on_total_budget=annualize_total(total_value,100000.,subset[0]['date'],subset[-1]['date']),xirr=xirr(funding,subset[-1]['date'],value),max_nav_drawdown=mdd,dd_peak=dd_peak,dd_trough=dd_trough,max_account_drawdown=account_mdd,max_total_capital_drawdown=total_mdd,ending_with_reserve=total_value,funding_method='annual_5000' if key=='baseline' else 'initial_100000',trade_count=trades,total_cost=costs,exposure_fraction=exposure_days/len(subset),actual_only=subset[0]['date']>='2010-02-11'),daily
 
 results=[];sensitive=[]
 for year in range(1990,2027):
@@ -123,7 +129,7 @@ assert len(full)==51
 summary={}
 for key in ['baseline','buy_hold','sma200']:
  a=[r for r in full if r['strategy']==key]
- summary[key]=dict(windows=len(a),median_final=st.median(r['final_value'] for r in a),worst_final=min(r['final_value'] for r in a),best_final=max(r['final_value'] for r in a),median_xirr=st.median(r['xirr'] for r in a),worst_xirr=min(r['xirr'] for r in a),median_mdd=st.median(r['max_nav_drawdown'] for r in a),worst_mdd=min(r['max_nav_drawdown'] for r in a),median_account_mdd=st.median(r['max_account_drawdown'] for r in a),median_total_capital_mdd=st.median(r['max_total_capital_drawdown'] for r in a),worst_total_capital_mdd=min(r['max_total_capital_drawdown'] for r in a),loss_windows=sum(r['profit']<0 for r in a))
+ summary[key]=dict(windows=len(a),median_final=st.median(r['final_value'] for r in a),worst_final=min(r['final_value'] for r in a),best_final=max(r['final_value'] for r in a),median_total_cagr=st.median(r['annualized_on_total_invested'] for r in a),worst_total_cagr=min(r['annualized_on_total_invested'] for r in a),median_xirr=st.median(r['xirr'] for r in a),worst_xirr=min(r['xirr'] for r in a),median_mdd=st.median(r['max_nav_drawdown'] for r in a),worst_mdd=min(r['max_nav_drawdown'] for r in a),median_account_mdd=st.median(r['max_account_drawdown'] for r in a),median_total_capital_mdd=st.median(r['max_total_capital_drawdown'] for r in a),worst_total_capital_mdd=min(r['max_total_capital_drawdown'] for r in a),loss_windows=sum(r['profit']<0 for r in a))
 base={r['start_year']:r for r in results if r['strategy']=='baseline'}
 held={r['start_year']:r for r in results if r['strategy']=='buy_hold'}
 timed={r['start_year']:r for r in results if r['strategy']=='sma200'}
@@ -140,9 +146,9 @@ for r in reference:
   assert math.isclose(base[r['start_year']]['xirr'],r['xirr'],abs_tol=1e-10)
   checks+=1
 assert checks==17
-verification=dict(daily_ledger='All 148 runs independently replayed using cash and executed share quantities',signal='All SMA200 executions strictly follow the prior available NDX close; 200 sessions include signal day',baseline='Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown',lump_sum='All 74 SMA200 runs have one initial USD 100,000 deposit, no subsequent flows and binary all-in / all-cash holdings; zero-cost terminal values independently compounded from lagged holdings',buy_hold='37 windows: one initial USD 100,000 buy, no subsequent trades; final values match ending/start adjusted NAV ratio and NAV drawdowns match underlying prices',reference_completed_windows_matched=checks,xirr='Terminal compounded-contribution equation residual checked for every run',completed_windows=17,incomplete_windows=20)
+verification=dict(daily_ledger='All 148 runs independently replayed using cash and executed share quantities',signal='All SMA200 executions strictly follow the prior available NDX close; 200 sessions include signal day',baseline='Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown',lump_sum='All 74 SMA200 runs have one initial USD 100,000 deposit, no subsequent flows and binary all-in / all-cash holdings; zero-cost terminal values independently compounded from lagged holdings',buy_hold='37 windows: one initial USD 100,000 buy, no subsequent trades; final values match ending/start adjusted NAV ratio and NAV drawdowns match underlying prices',total_capital_annualization='All 148 run terminal values reconstructed from contributed principal and new annualized return; elapsed years use actual days / 365',reference_completed_windows_matched=checks,xirr='Terminal compounded-contribution equation residual checked for every run',completed_windows=17,incomplete_windows=20)
 sens=[r for r in sensitive if r['complete']]
-out=dict(as_of=END,baseline_annual_contribution=5000,sma200_initial_contribution=100000,buy_hold_initial_contribution=100000,window_years=20,summary=summary,comparison=comparison,sensitivity=dict(median_final=st.median(r['final_value'] for r in sens),median_xirr=st.median(r['xirr'] for r in sens),worst_mdd=min(r['max_nav_drawdown'] for r in sens)),results=results,verification=verification)
+out=dict(as_of=END,primary_annualization='(final_value / cumulative_contributions) ** (365 / elapsed_calendar_days) - 1; complete windows all USD 100,000; XIRR retained separately',baseline_annual_contribution=5000,sma200_initial_contribution=100000,buy_hold_initial_contribution=100000,window_years=20,summary=summary,comparison=comparison,sensitivity=dict(median_final=st.median(r['final_value'] for r in sens),median_total_cagr=st.median(r['annualized_on_total_invested'] for r in sens),median_xirr=st.median(r['xirr'] for r in sens),worst_mdd=min(r['max_nav_drawdown'] for r in sens)),results=results,verification=verification)
 (ROOT/'results.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
 (ROOT/'verification.json').write_text(json.dumps(verification,ensure_ascii=False,indent=2))
 (ROOT/'sources.json').write_text(json.dumps([dict(path=str(p.relative_to(WORK)),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sources],ensure_ascii=False,indent=2))
