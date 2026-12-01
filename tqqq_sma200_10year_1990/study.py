@@ -1,4 +1,4 @@
-"""NDX SMA200 / TQQQ versus annual DCA, rolling ten-calendar-year windows.
+"""Lump-sum $100,000 NDX SMA200 / TQQQ versus $10,000 annual DCA, rolling ten-calendar-year windows.
 Run: PYTHONPATH=/work/analysis/.deps python3 study.py
 All execution is at the NEXT session's close; cash earns zero interest.
 """
@@ -56,11 +56,11 @@ def xirr(flows,end,value):
 
 def simulate(year,key,fee=0.):
  subset=[r for r in rows if f'{year}-01-01'<=r['date']<f'{year+10}-01-01']
- shares=cash=invested=costs=0.;last_year=None;prev_value=None;nav=1.;nav_peak=1.;asset_peak=0.;mdd=account_mdd=0.;nav_peak_date=subset[0]['date'];dd_peak=dd_trough=None;trades=0;funding=[];daily=[];exposure_days=0
+ shares=cash=invested=costs=0.;last_year=None;prev_value=None;nav=1.;nav_peak=1.;asset_peak=0.;mdd=account_mdd=0.;nav_peak_date=subset[0]['date'];dd_peak=dd_trough=None;trades=0;funding=[];daily=[];exposure_days=0;total_peak=100000.;total_mdd=0.
  for r in subset:
   day=r['date'];p=r['fund_close'];value_before=shares*p+cash
   growth=value_before/prev_value if prev_value is not None else 1.
-  contribution=10000. if day[:4]!=last_year else 0.
+  contribution=(10000. if day[:4]!=last_year else 0.) if key=='baseline' else (100000. if not funding else 0.)
   if contribution:
    last_year=day[:4];cash+=contribution;invested+=contribution;funding.append((day,contribution))
   target=1 if key=='baseline' else r['target_at_close']
@@ -76,7 +76,9 @@ def simulate(year,key,fee=0.):
   dd=nav/nav_peak-1
   if dd<mdd:mdd=dd;dd_peak=nav_peak_date;dd_trough=day
   asset_peak=max(asset_peak,value);account_mdd=min(account_mdd,value/asset_peak-1)
-  daily.append(dict(date=day,contribution=contribution,invested=invested,target=target,signal_date=r['signal_date'] if key!='baseline' else '',price=p,shares=shares,cash=cash,value=value,nav=nav,nav_drawdown=dd,action=action,quantity=qty,cost=fee_today))
+  reserve=100000.-invested
+  total_value=value+reserve;total_peak=max(total_peak,total_value);total_mdd=min(total_mdd,total_value/total_peak-1)
+  daily.append(dict(date=day,contribution=contribution,invested=invested,target=target,signal_date=r['signal_date'] if key!='baseline' else '',price=p,shares=shares,cash=cash,value=value,nav=nav,nav_drawdown=dd,action=action,quantity=qty,cost=fee_today,reserve=reserve,total_value=total_value,total_drawdown=total_value/total_peak-1))
   exposure_days+=target;prev_value=value
  # Independent cash/share ledger replays actual orders at stored execution prices.
  audit_shares=audit_cash=0.
@@ -87,13 +89,22 @@ def simulate(year,key,fee=0.):
   assert math.isclose(audit_cash+audit_shares*r['price'],r['value'],abs_tol=1e-5,rel_tol=1e-10)
   if key!='baseline':assert r['signal_date']<r['date']
  complete=f'{year+10}-01-01'<=END
- assert len(funding)==(10 if complete else int(END[:4])-year+1)
+ assert len(funding)==((10 if complete else int(END[:4])-year+1) if key=='baseline' else 1)
+ if key!='baseline':
+  assert funding==[(subset[0]['date'],100000.)]
+  assert all((r['shares']==0. if r['target']==0 else r['cash']==0.) for r in daily)
+  if fee==0:
+   independent_value=100000.
+   for prior,current in zip(subset,subset[1:]):
+    if prior['target_at_close']:independent_value*=current['fund_close']/prior['fund_close']
+   assert math.isclose(value,independent_value,rel_tol=1e-10)
+   assert math.isclose(account_mdd,mdd,abs_tol=1e-10)
  if key=='baseline':
   independent=sum(v*subset[-1]['fund_close']/next(r['fund_close'] for r in subset if r['date']==d) for d,v in funding)
   assert math.isclose(value,independent,rel_tol=1e-10)
   independent_dd=min(r['fund_close']/max(x['fund_close'] for x in subset[:i+1])-1 for i,r in enumerate(subset))
   assert math.isclose(mdd,independent_dd,abs_tol=1e-10)
- return dict(start_year=year,planned_end_year=year+9,end=subset[-1]['date'],complete=complete,strategy=key,fee_rate=fee,invested=invested,final_value=value,profit=value-invested,xirr=xirr(funding,subset[-1]['date'],value),max_nav_drawdown=mdd,dd_peak=dd_peak,dd_trough=dd_trough,max_account_drawdown=account_mdd,trade_count=trades,total_cost=costs,exposure_fraction=exposure_days/len(subset),actual_only=subset[0]['date']>='2010-02-11'),daily
+ return dict(start_year=year,planned_end_year=year+9,end=subset[-1]['date'],complete=complete,strategy=key,fee_rate=fee,invested=invested,final_value=value,profit=value-invested,xirr=xirr(funding,subset[-1]['date'],value),max_nav_drawdown=mdd,dd_peak=dd_peak,dd_trough=dd_trough,max_account_drawdown=account_mdd,max_total_capital_drawdown=total_mdd,ending_with_reserve=total_value,funding_method='annual_10000' if key=='baseline' else 'initial_100000',trade_count=trades,total_cost=costs,exposure_fraction=exposure_days/len(subset),actual_only=subset[0]['date']>='2010-02-11'),daily
 
 results=[];sensitive=[]
 for year in range(1990,2027):
@@ -106,7 +117,7 @@ assert len(full)==54
 summary={}
 for key in ['baseline','sma200']:
  a=[r for r in full if r['strategy']==key]
- summary[key]=dict(windows=len(a),median_final=st.median(r['final_value'] for r in a),worst_final=min(r['final_value'] for r in a),best_final=max(r['final_value'] for r in a),median_xirr=st.median(r['xirr'] for r in a),worst_xirr=min(r['xirr'] for r in a),median_mdd=st.median(r['max_nav_drawdown'] for r in a),worst_mdd=min(r['max_nav_drawdown'] for r in a),median_account_mdd=st.median(r['max_account_drawdown'] for r in a),loss_windows=sum(r['profit']<0 for r in a))
+ summary[key]=dict(windows=len(a),median_final=st.median(r['final_value'] for r in a),worst_final=min(r['final_value'] for r in a),best_final=max(r['final_value'] for r in a),median_xirr=st.median(r['xirr'] for r in a),worst_xirr=min(r['xirr'] for r in a),median_mdd=st.median(r['max_nav_drawdown'] for r in a),worst_mdd=min(r['max_nav_drawdown'] for r in a),median_account_mdd=st.median(r['max_account_drawdown'] for r in a),median_total_capital_mdd=st.median(r['max_total_capital_drawdown'] for r in a),worst_total_capital_mdd=min(r['max_total_capital_drawdown'] for r in a),loss_windows=sum(r['profit']<0 for r in a))
 base={r['start_year']:r for r in results if r['strategy']=='baseline'}
 timed={r['start_year']:r for r in results if r['strategy']=='sma200'}
 comparison=dict(higher_final=sum(timed[y]['final_value']>base[y]['final_value'] for y in range(1990,2017)),smaller_drawdown=sum(timed[y]['max_nav_drawdown']>base[y]['max_nav_drawdown'] for y in range(1990,2017)))
@@ -116,9 +127,9 @@ checks=0
 for r in ref:
  if r['start_year']<=2016:
   assert math.isclose(base[r['start_year']]['final_value'],r['final_value'],rel_tol=1e-10);checks+=1
-verification=dict(daily_ledger='All 111 runs independently replayed using cash and executed share quantities',signal='All SMA200 executions strictly follow the prior available NDX close; 200 sessions include signal day',baseline='Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown',reference_completed_windows_matched=checks,xirr='Terminal compounded-contribution equation residual checked for every run',completed_windows=27,incomplete_windows=10)
+verification=dict(daily_ledger='All 111 runs independently replayed using cash and executed share quantities',signal='All SMA200 executions strictly follow the prior available NDX close; 200 sessions include signal day',baseline='Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown',lump_sum='All 74 SMA200 runs have one initial USD 100,000 deposit, no subsequent flows and binary all-in / all-cash holdings; zero-cost terminal values independently compounded from lagged holdings',reference_completed_windows_matched=checks,xirr='Terminal compounded-contribution equation residual checked for every run',completed_windows=27,incomplete_windows=10)
 sens=[r for r in sensitive if r['complete']]
-out=dict(as_of=END,annual_contribution=10000,window_years=10,summary=summary,comparison=comparison,sensitivity=dict(median_final=st.median(r['final_value'] for r in sens),median_xirr=st.median(r['xirr'] for r in sens),worst_mdd=min(r['max_nav_drawdown'] for r in sens)),results=results,verification=verification)
+out=dict(as_of=END,baseline_annual_contribution=10000,sma200_initial_contribution=100000,window_years=10,summary=summary,comparison=comparison,sensitivity=dict(median_final=st.median(r['final_value'] for r in sens),median_xirr=st.median(r['xirr'] for r in sens),worst_mdd=min(r['max_nav_drawdown'] for r in sens)),results=results,verification=verification)
 (ROOT/'results.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
 (ROOT/'verification.json').write_text(json.dumps(verification,ensure_ascii=False,indent=2))
 (ROOT/'sources.json').write_text(json.dumps([dict(path=str(p.relative_to(WORK)),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sources],ensure_ascii=False,indent=2))

@@ -2,6 +2,7 @@
   "daily_ledger": "All 111 runs independently replayed using cash and executed share quantities",
   "signal": "All SMA200 executions strictly follow the prior available NDX close; 200 sessions include signal day",
   "baseline": "Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown",
+  "lump_sum": "All 74 SMA200 runs have one initial USD 100,000 deposit, no subsequent flows and binary all-in / all-cash holdings; zero-cost terminal values independently compounded from lagged holdings",
   "reference_completed_windows_matched": 22,
   "xirr": "Terminal compounded-contribution equation residual checked for every run",
   "completed_windows": 27,

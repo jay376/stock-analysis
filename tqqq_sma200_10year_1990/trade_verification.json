@@ -1,0 +1,10 @@
+{
+  "windows": 37,
+  "executions": 2264,
+  "positions": 1142,
+  "all_accounts_reconciled": true,
+  "initial_capital": 100000,
+  "additional_contributions": 0,
+  "execution": "Next-session close; full cash or full TQQQ; no terminal forced sale",
+  "price_definition": "Yahoo split-adjusted Close for actual history; modeled NAV only before inception"
+}
