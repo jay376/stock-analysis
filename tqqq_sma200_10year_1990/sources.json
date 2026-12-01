@@ -1,0 +1,34 @@
+[
+  {
+    "path": "qld_20year_1985/NDX_official_history_data.json",
+    "sha256": "4253024c6a62c4ff32d83635770c7e81b4b065fb50e613c994c9f11923cf2a0f"
+  },
+  {
+    "path": "qld_20year_1985/NDX_early_raw.json",
+    "sha256": "90c5b53e63f32e29522b89e0ab31a004d2efe9733312387afee484fcf674f93e"
+  },
+  {
+    "path": "qld_20year_1985/NDX_later_raw.json",
+    "sha256": "ed76786a8bb1bb428f8d71cce9215f0e3953e7bd535613ae2bbb6927a3180ca0"
+  },
+  {
+    "path": "ndx_drawdown40_20261130/raw.json",
+    "sha256": "f1f0c5c4c2246e75f1cc861de209311cbf4a1666dda73bf0d942b3a792255ed7"
+  },
+  {
+    "path": "tqqq_sma200_10year_1990/NDX_recent_raw.json",
+    "sha256": "f2efb0fe445bec94d43a8e17de4e371d224beaa99536fb359da87bd159d49bcd"
+  },
+  {
+    "path": "tqqq_20year_1985/hybrid_3x_daily.csv",
+    "sha256": "f4bba34d3913f89c2a623be88c43b3b0fddfb084f319bbe5c14dcdaff6f2ede7"
+  },
+  {
+    "path": "tqqq_30_45_strategy_20261130/TQQQ_raw.json",
+    "sha256": "c5b3d87a30330e8197b3fa1e5c9deaa32147fbab9e522fb9f7b60246884a3bd0"
+  },
+  {
+    "path": "tqqq_sma200_10year_1990/TQQQ_recent_raw.json",
+    "sha256": "099e79dd746df6d871ffcce3723e9e90aadaf6d90c143ca86dfba88b59b6abba"
+  }
+]

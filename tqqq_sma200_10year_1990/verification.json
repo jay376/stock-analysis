@@ -1,0 +1,9 @@
+{
+  "daily_ledger": "All 111 runs independently replayed using cash and executed share quantities",
+  "signal": "All SMA200 executions strictly follow the prior available NDX close; 200 sessions include signal day",
+  "baseline": "Every baseline terminal value independently valued by contribution lots; NAV drawdown independently checked against price drawdown",
+  "reference_completed_windows_matched": 22,
+  "xirr": "Terminal compounded-contribution equation residual checked for every run",
+  "completed_windows": 27,
+  "incomplete_windows": 10
+}
