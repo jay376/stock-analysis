@@ -1,0 +1,42 @@
+{
+  "as_of": "2026-12-01",
+  "start": "2010-02-11",
+  "monthly_contribution": 500,
+  "first_month_rule": "One USD 500 deposit on inception date; no extra initial investment",
+  "execution": "First available session close in each calendar month; distributions reinvested via adjusted-close ratios",
+  "latest": {
+    "date": "2026-12-01",
+    "value": 3941660.7750212243,
+    "invested": 101500.0,
+    "profit": 3840160.7750212243,
+    "simple_return": 37.834096305627824,
+    "monthly_deposits": 203,
+    "total_principal_annualized": 0.243136888432736,
+    "xirr": 0.3721763725096528,
+    "elapsed_years": 16.813698630136987
+  },
+  "peak": {
+    "date": "2026-06-02",
+    "value": 6439508.353108778,
+    "invested": 98500.0,
+    "profit": 6341008.353108778,
+    "simple_return": 64.3757193209013,
+    "monthly_deposits": 197,
+    "total_principal_annualized": 0.2920293483294113,
+    "xirr": 0.4397674938986613,
+    "elapsed_years": 16.315068493150687
+  },
+  "max_account_drawdown": -0.815589381500949,
+  "verification": {
+    "monthly_deposits": 203,
+    "principal": 101500,
+    "daily_lot_valuations_checked": 4227,
+    "first_session_each_month": true,
+    "xirr_terminal_and_discounted_equations_checked": true,
+    "only_actual_TQQQ_prices": true
+  },
+  "sources": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?period1=1262304000&period2=1796169600&interval=1d",
+    "raw_sha256": "2b801923d10b7b84d114909268755c9e1ed84c7873db2d430f20f2da15601b0d"
+  }
+}

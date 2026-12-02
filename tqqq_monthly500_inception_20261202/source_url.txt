@@ -1,0 +1,1 @@
+https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?period1=1262304000&period2=1796169600&interval=1d
