@@ -1,0 +1,81 @@
+{
+  "as_of": "2026-12-03",
+  "end": "2027-02-03",
+  "horizon_sessions": 41,
+  "spot": 47.619998931884766,
+  "barrier": 20.0,
+  "required_decline": 0.5800083904116036,
+  "model": "Geometric Brownian motion of SOXL adjusted-price returns; continuous lower-barrier passage; daily volatility rescaled by sqrt(252)",
+  "interpretation": "Conditional model estimates, not option-implied probabilities or a measured real-world event frequency",
+  "assumptions": "Future volatility stays at selected historical estimate; annual expected arithmetic price return mu=0; no splits or extraordinary distributions changing nominal USD 20 barrier; no jump/regime process",
+  "scenarios": [
+    {
+      "lookback_sessions": 20,
+      "annualized_volatility": 3.2025286233699557,
+      "daily_volatility": 0.20174034057149853,
+      "assumed_annual_expected_price_return": 0.0,
+      "touch_probability": 0.7131899659960952,
+      "terminal_probability": 0.4897516422994951
+    },
+    {
+      "lookback_sessions": 60,
+      "annualized_volatility": 2.1804111708124334,
+      "daily_volatility": 0.13735299318659225,
+      "assumed_annual_expected_price_return": 0.0,
+      "touch_probability": 0.47544355204851346,
+      "terminal_probability": 0.2923102072616772
+    },
+    {
+      "lookback_sessions": 120,
+      "annualized_volatility": 1.9386185420715132,
+      "daily_volatility": 0.12212148926999597,
+      "assumed_annual_expected_price_return": 0.0,
+      "touch_probability": 0.3951880239692939,
+      "terminal_probability": 0.23624306247251903
+    },
+    {
+      "lookback_sessions": 252,
+      "annualized_volatility": 1.6459222046628808,
+      "daily_volatility": 0.10368335311659853,
+      "assumed_annual_expected_price_return": 0.0,
+      "touch_probability": 0.2854189758668697,
+      "terminal_probability": 0.16483964247617777
+    },
+    {
+      "lookback_sessions": 1260,
+      "annualized_volatility": 1.229666347888177,
+      "daily_volatility": 0.07746169885945599,
+      "assumed_annual_expected_price_return": 0.0,
+      "touch_probability": 0.12122118824590508,
+      "terminal_probability": 0.06667184332983134
+    }
+  ],
+  "drift_sensitivity": [
+    {
+      "mu": -0.15,
+      "touch": 0.485481092595497,
+      "terminal": 0.30191543804210424
+    },
+    {
+      "mu": 0,
+      "touch": 0.47544355204851346,
+      "terminal": 0.2923102072616772
+    },
+    {
+      "mu": 0.15,
+      "touch": 0.4654329046606085,
+      "terminal": 0.2828495680329594
+    }
+  ],
+  "verification": {
+    "paths": 200000,
+    "brownian_bridge_touch": 0.476205,
+    "mc_terminal": 0.29164,
+    "analytic_touch": 0.47544355204851346,
+    "analytic_terminal": 0.2923102072616772
+  },
+  "source": {
+    "url": "https://finance.yahoo.com/quote/SOXL/history/",
+    "raw_sha256": "3c735bc8897ab933f01e8c002d2ce6d39b6187328bc125caffbad239405a45dd"
+  }
+}
