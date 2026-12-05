@@ -1,0 +1,125 @@
+{
+  "name": "景顺长城沪港深红利成长低波指数A",
+  "code": "007751",
+  "start": "2019-09-06",
+  "latest": {
+    "date": "2026-12-04",
+    "nav": 1.2308,
+    "accumulated_nav": 1.6527,
+    "dividend": 0.0,
+    "cumulative_dividend": 0.4219,
+    "cash_wealth": 1.6526999999999998,
+    "reinvested_wealth": 1.766188598081894
+  },
+  "observations": 1722,
+  "elapsed_years": 7.249315068493151,
+  "dividend_count": 23,
+  "cash_return": 0.6526999999999998,
+  "cash_cagr": 0.07176253451026726,
+  "reinvested_return": 0.7661885980818941,
+  "reinvested_cagr": 0.08162645005949676,
+  "nav_peak": {
+    "date": "2025-11-13",
+    "nav": 1.3464,
+    "accumulated_nav": 1.6932,
+    "dividend": 0.0,
+    "cumulative_dividend": 0.3468,
+    "cash_wealth": 1.6932,
+    "reinvested_wealth": 1.819931596155038
+  },
+  "nav_from_peak": -0.08585858585858597,
+  "reinvested_drawdown": {
+    "drawdown": -0.19631093550281908,
+    "peak_date": "2020-01-02",
+    "trough_date": "2020-03-19",
+    "recovery_date": "2020-07-08"
+  },
+  "nav_drawdown": {
+    "drawdown": -0.20021044576238778,
+    "peak_date": "2020-01-02",
+    "trough_date": "2020-03-19",
+    "recovery_date": "2020-07-08"
+  },
+  "annual": [
+    {
+      "year": "2019",
+      "end_date": "2019-12-31",
+      "end_nav": 1.0325,
+      "dividend_count": 0,
+      "dividend_per_share": 0,
+      "payout_on_start_nav": 0.0,
+      "nav_return": 0.03249999999999997,
+      "total_return": 0.03249999999999997
+    },
+    {
+      "year": "2020",
+      "end_date": "2020-12-31",
+      "end_nav": 0.9796,
+      "dividend_count": 1,
+      "dividend_per_share": 0.005,
+      "payout_on_start_nav": 0.004842615012106538,
+      "nav_return": -0.05123486682808709,
+      "total_return": -0.04660900074728935
+    },
+    {
+      "year": "2021",
+      "end_date": "2021-12-31",
+      "end_nav": 1.1034,
+      "dividend_count": 2,
+      "dividend_per_share": 0.0159,
+      "payout_on_start_nav": 0.016231114740710494,
+      "nav_return": 0.1263781135157207,
+      "total_return": 0.14387651852327665
+    },
+    {
+      "year": "2022",
+      "end_date": "2022-12-31",
+      "end_nav": 1.0623,
+      "dividend_count": 4,
+      "dividend_per_share": 0.0596,
+      "payout_on_start_nav": 0.054014863150262826,
+      "nav_return": -0.03724850462207718,
+      "total_return": 0.01647710187851814
+    },
+    {
+      "year": "2023",
+      "end_date": "2023-12-31",
+      "end_nav": 1.0596,
+      "dividend_count": 4,
+      "dividend_per_share": 0.0855,
+      "payout_on_start_nav": 0.08048573849195143,
+      "nav_return": -0.002541654899745782,
+      "total_return": 0.07708607347221674
+    },
+    {
+      "year": "2024",
+      "end_date": "2024-12-31",
+      "end_nav": 1.2642,
+      "dividend_count": 4,
+      "dividend_per_share": 0.0733,
+      "payout_on_start_nav": 0.06917704794261985,
+      "nav_return": 0.19309173272933178,
+      "total_return": 0.2718139982077421
+    },
+    {
+      "year": "2025",
+      "end_date": "2025-12-31",
+      "end_nav": 1.2955,
+      "dividend_count": 4,
+      "dividend_per_share": 0.1075,
+      "payout_on_start_nav": 0.08503401360544217,
+      "nav_return": 0.024758740705584703,
+      "total_return": 0.1168800035174904
+    },
+    {
+      "year": "2026",
+      "end_date": "2026-12-04",
+      "end_nav": 1.2308,
+      "dividend_count": 4,
+      "dividend_per_share": 0.0751,
+      "payout_on_start_nav": 0.05796989579313006,
+      "nav_return": -0.04994210729448101,
+      "total_return": 0.008599381498746173
+    }
+  ]
+}
