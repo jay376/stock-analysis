@@ -1,0 +1,185 @@
+[
+  {
+    "code": "159307",
+    "observations": 638,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2024-04-19",
+        "computed_pct": 0.649999999999995,
+        "published_pct": 0
+      },
+      {
+        "date": "2024-04-24",
+        "computed_pct": -2.215598609041236,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "159545",
+    "observations": 649,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2024-04-10",
+        "computed_pct": -0.339966003399661,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "159758",
+    "observations": 1203,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2021-12-24",
+        "computed_pct": 0.6699330066993303,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "510880",
+    "observations": 4867,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": []
+  },
+  {
+    "code": "512890",
+    "observations": 1922,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": []
+  },
+  {
+    "code": "513530",
+    "observations": 1127,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2022-04-22",
+        "computed_pct": -0.1398741132980219,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "513630",
+    "observations": 730,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2023-12-01",
+        "computed_pct": -0.7597720683794829,
+        "published_pct": 0
+      },
+      {
+        "date": "2023-12-07",
+        "computed_pct": -1.0778684396091531,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "513920",
+    "observations": 711,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2023-12-29",
+        "computed_pct": -0.23992802159351623,
+        "published_pct": 0
+      },
+      {
+        "date": "2024-01-04",
+        "computed_pct": 0.08016835354243135,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "513950",
+    "observations": 878,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2023-04-21",
+        "computed_pct": -0.20995800839831436,
+        "published_pct": 0
+      },
+      {
+        "date": "2023-04-27",
+        "computed_pct": 1.2323414487526385,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "515100",
+    "observations": 1570,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2020-06-12",
+        "computed_pct": -0.09001800360072254,
+        "published_pct": 0
+      },
+      {
+        "date": "2020-06-19",
+        "computed_pct": 1.0011012113324558,
+        "published_pct": 0
+      },
+      {
+        "date": "2020-06-24",
+        "computed_pct": -0.47576568539993147,
+        "published_pct": 0
+      },
+      {
+        "date": "2020-06-30",
+        "computed_pct": 0.13942834379045976,
+        "published_pct": 0
+      },
+      {
+        "date": "2020-07-02",
+        "computed_pct": 4.157135753356522,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "515180",
+    "observations": 1696,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": []
+  },
+  {
+    "code": "515300",
+    "observations": 1759,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": []
+  },
+  {
+    "code": "515450",
+    "observations": 1655,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": [
+      {
+        "date": "2020-02-21",
+        "computed_pct": 0.5194805194805197,
+        "published_pct": 0
+      },
+      {
+        "date": "2020-02-25",
+        "computed_pct": -1.9280461140926186,
+        "published_pct": 0
+      }
+    ]
+  },
+  {
+    "code": "563020",
+    "observations": 727,
+    "last_date": "2026-12-04",
+    "daily_return_discrepancies_over_008pp": []
+  }
+]

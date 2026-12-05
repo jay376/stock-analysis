@@ -1,0 +1,202 @@
+{
+  "159307": {
+    "code": "159307",
+    "name": "红利低波100ETF博时",
+    "index": "中证红利低波动100指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 70.16,
+    "annual_fee_pct": 0.2,
+    "inception": "2024-04-16"
+  },
+  "159545": {
+    "code": "159545",
+    "name": "港股通红利低波ETF易方达",
+    "index": "恒生港股通红利低波动指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 65.62,
+    "annual_fee_pct": 0.2,
+    "inception": "2024-03-27"
+  },
+  "159758": {
+    "code": "159758",
+    "name": "红利质量ETF华夏",
+    "index": "中证红利质量指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 13.42,
+    "annual_fee_pct": 0.2,
+    "inception": "2021-12-20"
+  },
+  "510880": {
+    "code": "510880",
+    "name": "红利ETF华泰柏瑞",
+    "index": "上证红利指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 188.56,
+    "annual_fee_pct": 0.6,
+    "inception": "2006-11-17"
+  },
+  "512890": {
+    "code": "512890",
+    "name": "红利低波ETF华泰柏瑞",
+    "index": "中证红利低波动指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 312.87,
+    "annual_fee_pct": 0.6,
+    "inception": "2018-12-19"
+  },
+  "513530": {
+    "code": "513530",
+    "name": "港股通红利ETF华泰柏瑞",
+    "index": "中证港股通高股息投资港元指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 53.65,
+    "annual_fee_pct": 0.6,
+    "inception": "2022-04-08"
+  },
+  "513630": {
+    "code": "513630",
+    "name": "港股低波红利ETF摩根",
+    "index": "标普港股通低波红利指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 108.42,
+    "annual_fee_pct": 0.6,
+    "inception": "2023-11-23"
+  },
+  "513920": {
+    "code": "513920",
+    "name": "港股通央企红利ETF华安",
+    "index": "恒生港股通中国央企红利指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 35.1,
+    "annual_fee_pct": 0.6,
+    "inception": "2023-12-20"
+  },
+  "513950": {
+    "code": "513950",
+    "name": "恒生红利ETF富国",
+    "index": "恒生港股通红利低波动指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 29.28,
+    "annual_fee_pct": 0.6,
+    "inception": "2023-04-19"
+  },
+  "515100": {
+    "code": "515100",
+    "name": "红利低波100ETF景顺",
+    "index": "中证红利低波动100指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 49.77,
+    "annual_fee_pct": 0.6,
+    "inception": "2020-05-22"
+  },
+  "515180": {
+    "code": "515180",
+    "name": "红利ETF易方达",
+    "index": "中证红利指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 181.05,
+    "annual_fee_pct": 0.2,
+    "inception": "2019-11-26"
+  },
+  "515300": {
+    "code": "515300",
+    "name": "300红利低波ETF嘉实",
+    "index": "沪深300红利低波动指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 35.7,
+    "annual_fee_pct": 0.6,
+    "inception": "2019-08-08"
+  },
+  "515450": {
+    "code": "515450",
+    "name": "红利低波50ETF南方",
+    "index": "标普中国A股大盘红利低波50指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 205.36,
+    "annual_fee_pct": 0.6,
+    "inception": "2020-01-17"
+  },
+  "563020": {
+    "code": "563020",
+    "name": "红利低波ETF易方达",
+    "index": "中证红利低波动指数",
+    "currency": "CNY",
+    "basis": "NAV",
+    "size_cny_100m": 124.48,
+    "annual_fee_pct": 0.2,
+    "inception": "2023-12-06"
+  },
+  "3110.HK-HKD": {
+    "code": "3110.HK",
+    "name": "Global X ETF Series - Global X Hang Seng High Dividend Yield ETF",
+    "index": "",
+    "currency": "HKD",
+    "basis": "adjusted close",
+    "size_cny_100m": null,
+    "annual_fee_pct": null,
+    "inception": "2016-12-05"
+  },
+  "3110.HK": {
+    "code": "3110.HK",
+    "name": "Global X ETF Series - Global X Hang Seng High Dividend Yield ETF",
+    "index": "",
+    "currency": "CNY",
+    "basis": "adjusted close + FX",
+    "size_cny_100m": null,
+    "annual_fee_pct": null,
+    "inception": "2016-12-05"
+  },
+  "3070.HK-HKD": {
+    "code": "3070.HK",
+    "name": "Ping An of China Trust - Ping An of China CSI HK Dividend ETF",
+    "index": "",
+    "currency": "HKD",
+    "basis": "adjusted close",
+    "size_cny_100m": null,
+    "annual_fee_pct": null,
+    "inception": "2016-12-05"
+  },
+  "3070.HK": {
+    "code": "3070.HK",
+    "name": "Ping An of China Trust - Ping An of China CSI HK Dividend ETF",
+    "index": "",
+    "currency": "CNY",
+    "basis": "adjusted close + FX",
+    "size_cny_100m": null,
+    "annual_fee_pct": null,
+    "inception": "2016-12-05"
+  },
+  "3466.HK-HKD": {
+    "code": "3466.HK",
+    "name": "Hang Seng High Dividend 30 Index Etf",
+    "index": "",
+    "currency": "HKD",
+    "basis": "adjusted close",
+    "size_cny_100m": null,
+    "annual_fee_pct": null,
+    "inception": "2025-04-02"
+  },
+  "3466.HK": {
+    "code": "3466.HK",
+    "name": "Hang Seng High Dividend 30 Index Etf",
+    "index": "",
+    "currency": "CNY",
+    "basis": "adjusted close + FX",
+    "size_cny_100m": null,
+    "annual_fee_pct": null,
+    "inception": "2025-04-02"
+  }
+}
