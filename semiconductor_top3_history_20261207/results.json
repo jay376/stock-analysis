@@ -1,0 +1,204 @@
+{
+  "SOXX": {
+    "first": "2001-07-13",
+    "last": "2026-11-06",
+    "observations": 6368,
+    "drawdowns_top3": [
+      {
+        "peak_date": "2001-08-02",
+        "trough_date": "2008-11-20",
+        "return_pct": -70.49842174435021,
+        "start_price": 8.805556297302246,
+        "end_price": 2.597778081893921,
+        "recovery_date": "2014-03-20",
+        "peak_to_trough_days": 2667,
+        "rank": 1
+      },
+      {
+        "peak_date": "2021-12-27",
+        "trough_date": "2022-10-14",
+        "return_pct": -46.24480123668607,
+        "start_price": 61.73666763305664,
+        "end_price": 33.186668395996094,
+        "recovery_date": "2023-12-14",
+        "peak_to_trough_days": 291,
+        "rank": 2
+      },
+      {
+        "peak_date": "2024-07-10",
+        "trough_date": "2025-04-08",
+        "return_pct": -41.67012013947231,
+        "start_price": 88.49666595458984,
+        "end_price": 51.619998931884766,
+        "recovery_date": "2025-09-18",
+        "peak_to_trough_days": 272,
+        "rank": 3
+      }
+    ],
+    "rallies_top3": [
+      {
+        "trough_date": "2025-04-08",
+        "peak_date": "2026-06-22",
+        "return_pct": 322.96914846895174,
+        "start_price": 51.619998931884766,
+        "end_price": 218.336669921875,
+        "status": "已由20%回撤确认结束",
+        "trough_to_peak_days": 440,
+        "rank": 1
+      },
+      {
+        "trough_date": "2020-03-20",
+        "peak_date": "2021-12-27",
+        "return_pct": 214.5194176262009,
+        "start_price": 19.628889083862305,
+        "end_price": 61.73666763305664,
+        "status": "已由20%回撤确认结束",
+        "trough_to_peak_days": 647,
+        "rank": 2
+      },
+      {
+        "trough_date": "2022-10-14",
+        "peak_date": "2024-07-10",
+        "return_pct": 166.66330256057518,
+        "start_price": 33.186668395996094,
+        "end_price": 88.49666595458984,
+        "status": "已由20%回撤确认结束",
+        "trough_to_peak_days": 635,
+        "rank": 3
+      }
+    ],
+    "rallies_30pct_sensitivity": [
+      {
+        "trough_date": "2011-10-03",
+        "peak_date": "2020-02-19",
+        "return_pct": 507.64366790935486,
+        "start_price": 4.913332939147949,
+        "end_price": 29.85555648803711,
+        "status": "已由30%回撤确认结束",
+        "trough_to_peak_days": 3061,
+        "rank": 1
+      },
+      {
+        "trough_date": "2025-04-08",
+        "peak_date": "2026-06-22",
+        "return_pct": 322.96914846895174,
+        "start_price": 51.619998931884766,
+        "end_price": 218.336669921875,
+        "status": "已由30%回撤确认结束",
+        "trough_to_peak_days": 440,
+        "rank": 2
+      },
+      {
+        "trough_date": "2020-03-20",
+        "peak_date": "2021-12-27",
+        "return_pct": 214.5194176262009,
+        "start_price": 19.628889083862305,
+        "end_price": 61.73666763305664,
+        "status": "已由30%回撤确认结束",
+        "trough_to_peak_days": 647,
+        "rank": 3
+      }
+    ]
+  },
+  "SOX": {
+    "first": "1994-05-04",
+    "last": "2026-11-06",
+    "observations": 8184,
+    "drawdowns_top3": [
+      {
+        "peak_date": "2000-03-10",
+        "trough_date": "2008-11-20",
+        "return_pct": -87.14518245744259,
+        "start_price": 1332.72998046875,
+        "end_price": 171.32000732421875,
+        "recovery_date": "2017-11-21",
+        "peak_to_trough_days": 3177,
+        "rank": 1
+      },
+      {
+        "peak_date": "1997-08-20",
+        "trough_date": "1998-10-08",
+        "return_pct": -52.95312976789888,
+        "start_price": 403.6400146484375,
+        "end_price": 189.89999389648438,
+        "recovery_date": "1999-01-20",
+        "peak_to_trough_days": 414,
+        "rank": 2
+      },
+      {
+        "peak_date": "1995-09-11",
+        "trough_date": "1996-07-24",
+        "return_pct": -52.32885597169782,
+        "start_price": 301.6499938964844,
+        "end_price": 143.8000030517578,
+        "recovery_date": "1997-05-02",
+        "peak_to_trough_days": 317,
+        "rank": 3
+      }
+    ],
+    "rallies_top3": [
+      {
+        "trough_date": "1998-10-08",
+        "peak_date": "2000-03-10",
+        "return_pct": 601.8062260682478,
+        "start_price": 189.89999389648438,
+        "end_price": 1332.72998046875,
+        "status": "已由20%回撤确认结束",
+        "trough_to_peak_days": 519,
+        "rank": 1
+      },
+      {
+        "trough_date": "2025-04-08",
+        "peak_date": "2026-06-22",
+        "return_pct": 310.74842594136885,
+        "start_price": 3562.93994140625,
+        "end_price": 14634.7197265625,
+        "status": "已由20%回撤确认结束",
+        "trough_to_peak_days": 440,
+        "rank": 2
+      },
+      {
+        "trough_date": "2020-03-18",
+        "peak_date": "2021-12-27",
+        "return_pct": 213.9092752058402,
+        "start_price": 1286.8399658203125,
+        "end_price": 4039.510009765625,
+        "status": "已由20%回撤确认结束",
+        "trough_to_peak_days": 649,
+        "rank": 3
+      }
+    ],
+    "rallies_30pct_sensitivity": [
+      {
+        "trough_date": "1998-10-08",
+        "peak_date": "2000-03-10",
+        "return_pct": 601.8062260682478,
+        "start_price": 189.89999389648438,
+        "end_price": 1332.72998046875,
+        "status": "已由30%回撤确认结束",
+        "trough_to_peak_days": 519,
+        "rank": 1
+      },
+      {
+        "trough_date": "2011-08-19",
+        "peak_date": "2020-02-19",
+        "return_pct": 506.61312686023774,
+        "start_price": 326.32000732421875,
+        "end_price": 1979.5,
+        "status": "已由30%回撤确认结束",
+        "trough_to_peak_days": 3106,
+        "rank": 2
+      },
+      {
+        "trough_date": "2025-04-08",
+        "peak_date": "2026-06-22",
+        "return_pct": 310.74842594136885,
+        "start_price": 3562.93994140625,
+        "end_price": 14634.7197265625,
+        "status": "已由30%回撤确认结束",
+        "trough_to_peak_days": 440,
+        "rank": 3
+      }
+    ]
+  }
+}
