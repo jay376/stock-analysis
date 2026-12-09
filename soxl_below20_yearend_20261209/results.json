@@ -1,0 +1,125 @@
+{
+  "as_of": "2026-12-08",
+  "end": "2026-12-31",
+  "horizon_sessions": 16,
+  "session_dates": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "spot": 32.650001525878906,
+  "barrier": 20.0,
+  "required_decline": 0.387442601368711,
+  "scenarios": [
+    {
+      "lookback_returns": 20,
+      "annualized_volatility": 2.670720356311606,
+      "daily_volatility": 0.16823956867138862,
+      "assumed_expected_arithmetic_annual_return": 0.0,
+      "touch_probability": 0.5818425343267761,
+      "any_daily_close_below_probability_mc": 0.503895,
+      "yearend_below_probability": 0.347596872052789,
+      "log_drift_zero_touch_sensitivity": 0.46643258384537273,
+      "log_drift_zero_yearend_sensitivity": 0.23321629192268636,
+      "mc_touch": 0.58204,
+      "mc_terminal": 0.34853,
+      "mc_paths": 200000
+    },
+    {
+      "lookback_returns": 60,
+      "annualized_volatility": 2.197568294580223,
+      "daily_volatility": 0.13843379039380002,
+      "assumed_expected_arithmetic_annual_return": 0.0,
+      "touch_probability": 0.47169891371661565,
+      "any_daily_close_below_probability_mc": 0.39826,
+      "yearend_below_probability": 0.27151568746449556,
+      "log_drift_zero_touch_sensitivity": 0.3761011047730544,
+      "log_drift_zero_yearend_sensitivity": 0.1880505523865272,
+      "mc_touch": 0.469865,
+      "mc_terminal": 0.269745,
+      "mc_paths": 200000
+    },
+    {
+      "lookback_returns": 120,
+      "annualized_volatility": 1.9376183817269765,
+      "daily_volatility": 0.12205848509040472,
+      "assumed_expected_arithmetic_annual_return": 0.0,
+      "touch_probability": 0.39678856196772616,
+      "any_daily_close_below_probability_mc": 0.33118,
+      "yearend_below_probability": 0.22370771025303965,
+      "log_drift_zero_touch_sensitivity": 0.3154519192555767,
+      "log_drift_zero_yearend_sensitivity": 0.15772595962778835,
+      "mc_touch": 0.397505,
+      "mc_terminal": 0.22433,
+      "mc_paths": 200000
+    },
+    {
+      "lookback_returns": 252,
+      "annualized_volatility": 1.6645235301364016,
+      "daily_volatility": 0.10485512647991059,
+      "assumed_expected_arithmetic_annual_return": 0.0,
+      "touch_probability": 0.30605155122398553,
+      "any_daily_close_below_probability_mc": 0.25116,
+      "yearend_below_probability": 0.1688204639141687,
+      "log_drift_zero_touch_sensitivity": 0.242586139659073,
+      "log_drift_zero_yearend_sensitivity": 0.1212930698295365,
+      "mc_touch": 0.307325,
+      "mc_terminal": 0.16975,
+      "mc_paths": 200000
+    },
+    {
+      "lookback_returns": 1253,
+      "annualized_volatility": 1.234678772125421,
+      "daily_volatility": 0.07777745190701076,
+      "assumed_expected_arithmetic_annual_return": 0.0,
+      "touch_probability": 0.14595960012737108,
+      "any_daily_close_below_probability_mc": 0.11447,
+      "yearend_below_probability": 0.07783096007768037,
+      "log_drift_zero_touch_sensitivity": 0.11517138281542073,
+      "log_drift_zero_yearend_sensitivity": 0.05758569140771037,
+      "mc_touch": 0.14601,
+      "mc_terminal": 0.07896,
+      "mc_paths": 200000
+    }
+  ],
+  "historical_comparable_moves": [
+    {
+      "start_dates_sample": 252,
+      "first_start": "2025-11-13",
+      "last_start": "2026-11-13",
+      "touch_count": 57,
+      "touch_frequency": 0.2261904761904762,
+      "any_close_frequency": 0.19444444444444445,
+      "terminal_frequency": 0.12301587301587301
+    },
+    {
+      "start_dates_sample": 1238,
+      "first_start": "2021-12-09",
+      "last_start": "2026-11-13",
+      "touch_count": 149,
+      "touch_frequency": 0.12035541195476575,
+      "any_close_frequency": 0.09450726978998385,
+      "terminal_frequency": 0.05654281098546042
+    }
+  ],
+  "method": "GBM with constant volatility; main case expected arithmetic return mu=0; continuous barrier approximation; daily close via Monte Carlo",
+  "limitations": "Conditional model scenarios, not option-implied or calibrated real-world probabilities; historical windows overlap and are not conditioned on current market state",
+  "sources": {
+    "yahoo": "https://query1.finance.yahoo.com/v8/finance/chart/SOXL?range=5y&interval=1d&events=div%2Csplits",
+    "tencent": "https://qt.gtimg.cn/q=usSOXL",
+    "raw_sha256": "a9936546b4a53beffd587a9a4e2ac8a136b6bc32fe6f295a9871c7b80c841706"
+  }
+}
