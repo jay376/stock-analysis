@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-10",
+  "qqq_spot": 632.6,
+  "tqqq_spot": 44.38,
+  "target_qqq": 510.0,
+  "qqq_return": -0.19380335124881443,
+  "requested_horizon": "从2026-12-11起约四个月，2027-04-11为周日，取此前2027-04-09收盘",
+  "end": "2027-04-09",
+  "sessions": 81,
+  "paths": [
+    {
+      "log_shock_amplitude": 0.0,
+      "qqq_daily_return_min": -0.002656066214463515,
+      "qqq_daily_return_max": -0.002656066214463515,
+      "end_qqq": 510.0000000000027,
+      "end_tqqq": 23.214559622248395,
+      "tqqq_return": -0.47691393370328095
+    },
+    {
+      "log_shock_amplitude": 0.01,
+      "qqq_daily_return_min": -0.012701700368157393,
+      "qqq_daily_return_max": 0.0072430482905433,
+      "end_qqq": 509.99999999999756,
+      "end_tqqq": 22.649531165849194,
+      "tqqq_return": -0.4896455347938442
+    },
+    {
+      "log_shock_amplitude": 0.02,
+      "qqq_daily_return_min": -0.022646151006183987,
+      "qqq_daily_return_max": 0.01724041623116414,
+      "end_qqq": 510.0000000000006,
+      "end_tqqq": 21.03282106319435,
+      "tqqq_return": -0.5260743338622274
+    },
+    {
+      "log_shock_amplitude": 0.03,
+      "qqq_daily_return_min": -0.03249043728807928,
+      "qqq_daily_return_max": 0.027337012819636936,
+      "end_qqq": 509.99999999999744,
+      "end_tqqq": 18.58348932661267,
+      "tqqq_return": -0.5812643234201742
+    },
+    {
+      "log_shock_amplitude": 0.04,
+      "qqq_daily_return_min": -0.04223556810800993,
+      "qqq_daily_return_max": 0.037533822947646484,
+      "end_qqq": 510.0000000000018,
+      "end_tqqq": 15.61410615825513,
+      "tqqq_return": -0.6481724615084469
+    }
+  ],
+  "volatility_approximation": [
+    {
+      "assumed_qqq_annual_volatility": 0.2,
+      "approximate_tqqq": 22.37478675188494
+    },
+    {
+      "assumed_qqq_annual_volatility": 0.3,
+      "approximate_tqqq": 21.32159582892236
+    },
+    {
+      "assumed_qqq_annual_volatility": 0.4,
+      "approximate_tqqq": 19.929886669064796
+    },
+    {
+      "assumed_qqq_annual_volatility": 0.5,
+      "approximate_tqqq": 18.27318589127972
+    }
+  ],
+  "assumptions": "Hypothetical QQQ daily price returns used as Nasdaq-100 return proxy; TQQQ resets daily at exactly 3x; no additional financing, management cost, tracking difference, cash distributions, or splits",
+  "interpretation": "Conditional endpoint scenarios, not prediction ranges or confidence intervals",
+  "source": "https://qt.gtimg.cn/q=usQQQ,usTQQQ"
+}
