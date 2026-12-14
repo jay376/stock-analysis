@@ -1,0 +1,196 @@
+{
+  "as_of": "2026-12-11",
+  "spot": 264.8,
+  "last_intraday_low": 259.08,
+  "target_end": "2026-12-28",
+  "sessions": 10,
+  "session_dates": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28"
+  ],
+  "scenarios": [
+    {
+      "lookback_returns": 20,
+      "annualized_volatility": 0.4418972905721462,
+      "target": 260.0,
+      "required_decline": 0.01812688821752273,
+      "touch_probability": 0.8429291482098271,
+      "terminal_below_probability": 0.4349455016863475,
+      "terminal_250_to_260_probability": 0.1637975605147508
+    },
+    {
+      "lookback_returns": 20,
+      "annualized_volatility": 0.4418972905721462,
+      "target": 255.0,
+      "required_decline": 0.037009063444108814,
+      "touch_probability": 0.6808946180752771,
+      "terminal_below_probability": 0.35034592951466326,
+      "terminal_250_to_260_probability": 0.1637975605147508
+    },
+    {
+      "lookback_returns": 20,
+      "annualized_volatility": 0.4418972905721462,
+      "target": 250.0,
+      "required_decline": 0.0558912386706949,
+      "touch_probability": 0.528305525031153,
+      "terminal_below_probability": 0.2711479411715963,
+      "terminal_250_to_260_probability": 0.1637975605147508
+    },
+    {
+      "lookback_returns": 60,
+      "annualized_volatility": 0.4113822106676109,
+      "target": 260.0,
+      "required_decline": 0.01812688821752273,
+      "touch_probability": 0.830812904240558,
+      "terminal_below_probability": 0.4276928379423237,
+      "terminal_250_to_260_probability": 0.1733380681601306
+    },
+    {
+      "lookback_returns": 60,
+      "annualized_volatility": 0.4113822106676109,
+      "target": 255.0,
+      "required_decline": 0.037009063444108814,
+      "touch_probability": 0.6575074067586959,
+      "terminal_below_probability": 0.3375336952747649,
+      "terminal_250_to_260_probability": 0.1733380681601306
+    },
+    {
+      "lookback_returns": 60,
+      "annualized_volatility": 0.4113822106676109,
+      "target": 250.0,
+      "required_decline": 0.0558912386706949,
+      "touch_probability": 0.49670193764611953,
+      "terminal_below_probability": 0.25435476978219274,
+      "terminal_250_to_260_probability": 0.1733380681601306
+    },
+    {
+      "lookback_returns": 120,
+      "annualized_volatility": 0.38087902712168586,
+      "target": 260.0,
+      "required_decline": 0.01812688821752273,
+      "touch_probability": 0.8168116341595602,
+      "terminal_below_probability": 0.4195024071471304,
+      "terminal_250_to_260_probability": 0.18376853436827556
+    },
+    {
+      "lookback_returns": 120,
+      "annualized_volatility": 0.38087902712168586,
+      "target": 255.0,
+      "required_decline": 0.037009063444108814,
+      "touch_probability": 0.6308071060284375,
+      "terminal_below_probability": 0.3230827293488293,
+      "terminal_250_to_260_probability": 0.18376853436827556
+    },
+    {
+      "lookback_returns": 120,
+      "annualized_volatility": 0.38087902712168586,
+      "target": 250.0,
+      "required_decline": 0.0558912386706949,
+      "touch_probability": 0.4613709341809251,
+      "terminal_below_probability": 0.2357338727788545,
+      "terminal_250_to_260_probability": 0.18376853436827556
+    },
+    {
+      "lookback_returns": 252,
+      "annualized_volatility": 0.3396993513263366,
+      "target": 260.0,
+      "required_decline": 0.01812688821752273,
+      "touch_probability": 0.7940496241850411,
+      "terminal_below_probability": 0.40652404163587325,
+      "terminal_250_to_260_probability": 0.19929852523167113
+    },
+    {
+      "lookback_returns": 252,
+      "annualized_volatility": 0.3396993513263366,
+      "target": 255.0,
+      "required_decline": 0.037009063444108814,
+      "touch_probability": 0.588205006146451,
+      "terminal_below_probability": 0.30033076271960085,
+      "terminal_250_to_260_probability": 0.19929852523167113
+    },
+    {
+      "lookback_returns": 252,
+      "annualized_volatility": 0.3396993513263366,
+      "target": 250.0,
+      "required_decline": 0.0558912386706949,
+      "touch_probability": 0.40679371329375114,
+      "terminal_below_probability": 0.2072255164042017,
+      "terminal_250_to_260_probability": 0.19929852523167113
+    }
+  ],
+  "historical_comparable_moves": [
+    {
+      "target": 260.0,
+      "window_count": 252,
+      "touch_count": 189,
+      "frequency": 0.75
+    },
+    {
+      "target": 260.0,
+      "window_count": 310,
+      "touch_count": 226,
+      "frequency": 0.7290322580645161
+    },
+    {
+      "target": 255.0,
+      "window_count": 252,
+      "touch_count": 139,
+      "frequency": 0.5515873015873016
+    },
+    {
+      "target": 255.0,
+      "window_count": 310,
+      "touch_count": 158,
+      "frequency": 0.5096774193548387
+    },
+    {
+      "target": 250.0,
+      "window_count": 252,
+      "touch_count": 99,
+      "frequency": 0.39285714285714285
+    },
+    {
+      "target": 250.0,
+      "window_count": 310,
+      "touch_count": 103,
+      "frequency": 0.33225806451612905
+    }
+  ],
+  "verification": {
+    "barriers": [
+      {
+        "barrier": 260.0,
+        "analytic": 0.830812904240558,
+        "mc": 0.82882,
+        "paths": 200000
+      },
+      {
+        "barrier": 255.0,
+        "analytic": 0.6575074067586959,
+        "mc": 0.65492,
+        "paths": 200000
+      },
+      {
+        "barrier": 250.0,
+        "analytic": 0.49670193764611953,
+        "mc": 0.49571,
+        "paths": 200000
+      }
+    ],
+    "terminal_range_mc": 0.174365,
+    "terminal_range_analytic": 0.1733380681601306
+  },
+  "assumptions": "Constant volatility, arithmetic expected return mu=0; continuous GBM barriers; 260 approximates entering USD250-259.99 from above; not option-implied or calibrated forecast",
+  "source": {
+    "quote": "https://qt.gtimg.cn/q=usGOOG",
+    "daily": "https://web.ifzq.gtimg.cn/appstock/app/usfqkline/get?param=usGOOG.OQ,day,,,320,qfq"
+  }
+}
