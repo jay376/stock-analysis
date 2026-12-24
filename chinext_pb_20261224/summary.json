@@ -1,0 +1,20 @@
+{
+  "source": "https://danjuanfunds.com/djapi/index_eva/pb_history/SZ399006?day=all",
+  "index": "399006",
+  "requested_start": "2011-12-24",
+  "actual_start": "2016-12-26",
+  "actual_end": "2026-12-24",
+  "observations": 516,
+  "latest_pb": 3.7236,
+  "sample_median": 4.755050000000001,
+  "sample_min": {
+    "date": "2024-09-23",
+    "pb": 3.0053
+  },
+  "sample_max": {
+    "date": "2021-01-25",
+    "pb": 9.565
+  },
+  "latest_sample_percentile": 14.728682170542637,
+  "coverage": "About 10 years; weekly samples and latest observation. First five years unavailable."
+}
